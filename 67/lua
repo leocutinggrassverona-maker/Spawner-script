@@ -1,0 +1,77 @@
+-- For LOVE2D game engine - save as main.lua
+
+function love.load()
+    love.window.setTitle("Brainrot Bypass v3.7.2")
+    width, height = love.graphics.getDimensions()
+    
+    progress = 0
+    startTime = love.timer.getTime()
+    totalDuration = 240 -- 4 minutes in seconds
+    
+    messages = {
+        "Decrypting neural patterns...",
+        "Bypassing cognitive firewalls...",
+        "Extracting thought vectors...",
+        "Neural mapping in progress..."
+    }
+    currentMessage = messages[1]
+    messageTimer = 0
+end
+
+function love.update(dt)
+    -- Update progress based on elapsed time
+    elapsed = love.timer.getTime() - startTime
+    progress = math.min((elapsed / totalDuration) * 100, 100)
+    
+    -- Change message every 5 seconds
+    messageTimer = messageTimer + dt
+    if messageTimer >= 5 then
+        currentMessage = messages[math.random(#messages)]
+        messageTimer = 0
+    end
+    
+    -- Exit when complete
+    if progress >= 100 then
+        love.event.quit()
+    end
+end
+
+function love.draw()
+    -- Black background
+    love.graphics.setColor(0, 0, 0)
+    love.graphics.rectangle("fill", 0, 0, width, height)
+    
+    -- Title
+    love.graphics.setColor(1, 0, 0)
+    love.graphics.setFont(love.graphics.newFont(24))
+    love.graphics.print("BRAINROT BYPASS v3.7.2", width/2 - 150, 50)
+    
+    -- Loading bar background
+    love.graphics.setColor(0.3, 0.3, 0.3)
+    love.graphics.rectangle("fill", width/2 - 200, height/2 - 25, 400, 50)
+    
+    -- Loading bar progress
+    love.graphics.setColor(0, 1, 0)
+    local barWidth = (progress / 100) * 400
+    love.graphics.rectangle("fill", width/2 - 200, height/2 - 25, barWidth, 50)
+    
+    -- Loading bar border
+    love.graphics.setColor(1, 1, 1)
+    love.graphics.rectangle("line", width/2 - 200, height/2 - 25, 400, 50)
+    
+    -- Progress text
+    love.graphics.setFont(love.graphics.newFont(18))
+    love.graphics.printf(string.format("%.1f%%", progress), width/2 - 200, height/2 - 25, 400, "center")
+    
+    -- Bypass message
+    love.graphics.setColor(1, 1, 0)
+    love.graphics.printf("BYPASSING: " .. currentMessage, width/2 - 300, height/2 + 50, 600, "center")
+    
+    -- Time remaining
+    local timeRemaining = totalDuration - elapsed
+    local minutes = math.floor(timeRemaining / 60)
+    local seconds = math.floor(timeRemaining % 60)
+    love.graphics.setColor(1, 0.5, 0)
+    love.graphics.printf(string.format("Time remaining: %02d:%02d", minutes, seconds), 
+                        width/2 - 200, height/2 + 100, 400, "center")
+end
